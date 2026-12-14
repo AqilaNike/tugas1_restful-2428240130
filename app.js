@@ -6,8 +6,15 @@ const cors = require('cors');
 const logger = require('./middlewares/logger');
 const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 
-// ---------- Route khusus modul Task ----------
+// ---------- Route per modul ----------
 const taskRoutes = require('./routes/taskRoutes');
+const categoryRoutes = require('./routes/categoryRoutes');
+const authRoutes = require('./routes/authRoutes');
+
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET belum diisi di .env');
+  process.exit(1);
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -25,8 +32,9 @@ app.get('/', (req, res) => {
   res.send('Server RESTful API Task Manager berjalan!');
 });
 
-// ---------- Route per modul (Task) ----------
 app.use('/tasks', taskRoutes);
+app.use('/categories', categoryRoutes);
+app.use('/auth', authRoutes);
 
 // ---------- Handler 404 dan Error Handler (Paling Bawah) ----------
 app.use(notFoundHandler);
